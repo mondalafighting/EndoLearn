@@ -38,6 +38,17 @@ const HumanBodyMap: React.FC<HumanBodyMapProps> = ({ selectedGland, onSelect }) 
   return (
     <div className="relative w-full h-full flex flex-col items-center justify-center min-h-[500px] select-none">
       <div className="relative w-[200px] h-[500px]">
+        <style>{`
+          @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+          }
+          .animate-breathe {
+            animation: breathe 3s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+          }
+        `}</style>
         <svg viewBox="0 0 200 500" className="w-full h-full drop-shadow-xl filter">
           <defs>
             <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -112,9 +123,9 @@ const HumanBodyMap: React.FC<HumanBodyMapProps> = ({ selectedGland, onSelect }) 
                 onMouseLeave={() => setHoveredGland(null)}
                 className="cursor-pointer transition-all duration-300 group"
               >
-                {/* Ping Animation for Selected */}
+                {/* Pulse Animation for Selected */}
                 {isSelected && (
-                  <circle cx={gland.cx} cy={gland.cy} r={gland.r * 2.5} className="fill-teal-500 animate-ping opacity-75" />
+                  <circle cx={gland.cx} cy={gland.cy} r={gland.r * 2} className="fill-teal-500 animate-breathe" />
                 )}
                 
                 {/* Glow for Selected or Hovered */}
